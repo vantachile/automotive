@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-primary-950 text-chrome-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight text-white;
+  }
+
+  ::selection {
+    @apply bg-accent-600 text-white;
+  }
+}
+
+@layer components {
+  .container-auto {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-accent-600 text-white font-bold uppercase tracking-wider
+           hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-primary-950
+           transition-all duration-300 shadow-glow-red hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-chrome-400 text-primary-950 font-bold uppercase tracking-wider
+           hover:bg-white focus:outline-none focus:ring-2 focus:ring-chrome-400 focus:ring-offset-2 focus:ring-offset-primary-950
+           transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-chrome-400 text-chrome-400
+           font-bold uppercase tracking-wider hover:bg-chrome-400 hover:text-primary-950
+           focus:outline-none focus:ring-2 focus:ring-chrome-400 focus:ring-offset-2 focus:ring-offset-primary-950
+           transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-chrome-400
+           font-semibold hover:text-white hover:bg-white/10
+           transition-all duration-300;
+  }
+
+  /* Premium Card Styles */
+  .card {
+    @apply bg-primary-900/50 backdrop-blur-md border border-chrome-800/30 rounded-2xl overflow-hidden
+           transition-all duration-500 hover:border-chrome-600/50;
+  }
+
+  .card-premium {
+    @apply bg-gradient-to-br from-primary-900 via-primary-950 to-primary-900
+           border border-chrome-700/30 rounded-2xl overflow-hidden
+           shadow-luxury hover:shadow-glow-red transition-all duration-500;
+  }
+
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  /* Premium Input Styles */
+  .input-field {
+    @apply w-full px-5 py-4 bg-primary-900/80 border border-chrome-700/50 rounded-xl text-white
+           placeholder:text-chrome-500 focus:outline-none focus:ring-2 focus:ring-accent-600
+           focus:border-accent-600 transition-all duration-300;
+  }
+
+  .select-field {
+    @apply w-full px-5 py-4 bg-primary-900/80 border border-chrome-700/50 rounded-xl text-white
+           focus:outline-none focus:ring-2 focus:ring-accent-600
+           focus:border-accent-600 transition-all duration-300 appearance-none cursor-pointer;
+  }
+
+  /* Gradient Styles */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-accent-600 to-accent-700;
+  }
+
+  .gradient-dark {
+    @apply bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950;
+  }
+
+  .gradient-spotlight {
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(220, 38, 38, 0.15) 0%, transparent 50%);
+  }
+
+  .gradient-chrome {
+    @apply bg-gradient-to-r from-chrome-500 via-chrome-300 to-chrome-500;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-red {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-chrome {
+    @apply bg-gradient-to-r from-chrome-300 via-white to-chrome-300 bg-clip-text text-transparent;
+  }
+
+  /* Spotlight Effect */
+  .spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    animation: spotlight 3s ease-in-out infinite;
+  }
+
+  /* Chrome Border Effect */
+  .chrome-border {
+    @apply relative;
+  }
+
+  .chrome-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl;
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.3) 0%, transparent 50%, rgba(192, 192, 192, 0.3) 100%);
+    padding: 1px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+  }
+
+  /* Premium Divider */
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-chrome-600 to-transparent;
+  }
+
+  .divider-vertical {
+    @apply w-px bg-gradient-to-b from-transparent via-chrome-600 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .mask-gradient-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .mask-gradient-r {
+    mask-image: linear-gradient(to right, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  }
+}
+
+/* Custom Scrollbar - Premium Dark */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-chrome-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-chrome-600;
+}
+
+/* Vehicle card hover effects */
+.vehicle-card {
+  @apply relative overflow-hidden;
+}
+
+.vehicle-card::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-t from-primary-950 via-transparent to-transparent opacity-60 z-10 pointer-events-none;
+}
+
+.vehicle-card:hover .vehicle-image {
+  transform: scale(1.08);
+}
+
+.vehicle-card .vehicle-image {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vehicle-card:hover {
+  @apply border-accent-600/50;
+}
+
+/* Price tag styling - Premium */
+.price-tag {
+  @apply relative inline-block;
+}
+
+.price-tag::before {
+  content: '';
+  @apply absolute -left-3 top-1/2 -translate-y-1/2 w-2 h-2 bg-accent-600 rounded-full shadow-glow-red;
+}
+
+/* Service card effects - Premium */
+.service-card {
+  @apply relative overflow-hidden;
+}
+
+.service-card::before {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-accent-600 to-accent-700
+         transform scale-x-0 origin-left transition-transform duration-500;
+}
+
+.service-card:hover::before {
+  @apply scale-x-100;
+}
+
+/* Testimonial card - Premium */
+.testimonial-card {
+  @apply relative;
+}
+
+.testimonial-card::before {
+  content: '"';
+  @apply absolute -top-6 -left-2 text-8xl text-accent-600/10 font-display leading-none;
+}
+
+/* Premium Range Slider */
+input[type="range"] {
+  @apply appearance-none bg-transparent cursor-pointer;
+}
+
+input[type="range"]::-webkit-slider-track {
+  @apply h-2 rounded-full bg-primary-800;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-5 h-5 rounded-full bg-accent-600 shadow-glow-red cursor-pointer
+         border-2 border-white transition-all duration-200;
+  margin-top: -6px;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  @apply bg-accent-500 scale-110;
+}
+
+input[type="range"]::-moz-range-track {
+  @apply h-2 rounded-full bg-primary-800;
+}
+
+input[type="range"]::-moz-range-thumb {
+  @apply w-5 h-5 rounded-full bg-accent-600 shadow-glow-red cursor-pointer
+         border-2 border-white;
+}
+
+/* Luxury shine effect */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  transform: rotate(30deg);
+  animation: shimmer 3s infinite;
+}
+
+/* Image hover zoom */
+.image-hover-zoom {
+  overflow: hidden;
+}
+
+.image-hover-zoom img {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-hover-zoom:hover img {
+  transform: scale(1.1);
+}
+
+/* Noise overlay */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* =====================================================
+   AUTOMOTIVE ANIMATIONS
+   ===================================================== */
+
+/* Engine rev */
+@keyframes engineRev {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Speedometer sweep */
+@keyframes speedSweep {
+  from { transform: rotate(-45deg); }
+  to { transform: rotate(135deg); }
+}
+
+/* Car slide in */
+@keyframes carSlideIn {
+  from { opacity: 0; transform: translateX(-100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Shine sweep */
+@keyframes shineSweep {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Headlight glow */
+@keyframes headlightGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+}
+
+.animate-engine-rev { animation: engineRev 0.1s ease infinite; }
+.animate-speed-sweep { animation: speedSweep 1s ease-out forwards; }
+.animate-car-slide { animation: carSlideIn 0.8s ease-out forwards; }
+.animate-headlight { animation: headlightGlow 2s ease-in-out infinite; }
+
+/* Vehicle card - Enhanced */
+.vehicle-card-animated {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.vehicle-card-animated::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+.vehicle-card-animated:hover::after {
+  left: 100%;
+}
+.vehicle-card-animated:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Price tag - Enhanced */
+.price-tag-animated {
+  transition: all 0.3s ease;
+}
+.price-tag-animated:hover {
+  transform: scale(1.1);
+  color: var(--accent);
+}
