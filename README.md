@@ -58,7 +58,7 @@ A dark, multi page website for a premium dealership in Thessaloniki, with a car 
 
 <sub><b>Financing</b>: the loan calculator and the application</sub>
 
-[**Open the live site →**](https://vantachile.github.io/vantachile-auto/)
+[**Open the live site →**](https://vantachile.github.io/automotive/)
 
 </div>
 
