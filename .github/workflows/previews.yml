@@ -1,0 +1,41 @@
+name: Record README previews
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: read
+jobs:
+  record:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Skip if clips already exist
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ -f assets/preview/05-financing.webp ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v6
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - name: Record and commit
+        if: steps.check.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+          SITE_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          python scripts/record.py "$SITE_URL"
+          sed -i "s#https://vantachile.github.io/vantachile-auto/#${SITE_URL%/}/#g" README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md
+          git diff --cached --quiet || git commit -m "Update README previews"
+          git pull --rebase
+          git push
